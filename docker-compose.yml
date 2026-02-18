@@ -1,0 +1,11 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    volumes:
+      - bot-data:/data
+      - ./twitch_tokens.json:/data/twitch_tokens.json
+    restart: unless-stopped
+
+volumes:
+  bot-data:
